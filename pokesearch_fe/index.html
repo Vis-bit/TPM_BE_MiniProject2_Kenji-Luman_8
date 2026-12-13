@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeSearch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+
+    <!-- ══════════ HOME PAGE ══════════ -->
+    <div id="home-page">
+
+      <header class="site-header">
+        <div class="header-top">
+          <div>
+            <h1 class="site-title">PokeSearch</h1>
+            <p class="site-subtitle">Browse and search the Pokédex</p>
+          </div>
+          <button id="add-btn" class="btn-primary-light" type="button">
+            + Add Pokémon
+          </button>
+        </div>
+
+        <!-- Search filters -->
+        <div class="filter-card">
+          <form id="search-form" novalidate>
+            <div class="filter-row">
+              <div>
+                <label class="field-label" for="f-name">Name</label>
+                <input id="f-name" name="name" type="text" placeholder="e.g. Bulbasaur" autocomplete="off" />
+              </div>
+              <div>
+                <label class="field-label" for="f-category">Category name</label>
+                <input id="f-category" name="category" type="text" placeholder="e.g. Seed" autocomplete="off" />
+              </div>
+              <div>
+                <label class="field-label" for="f-categoryId">Category</label>
+                <select id="f-categoryId" name="categoryId">
+                  <option value="">All categories</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="f-isCustom">Source</label>
+                <select id="f-isCustom" name="isCustom">
+                  <option value="">All</option>
+                  <option value="false">Official</option>
+                  <option value="true">Custom</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-row">
+              <div>
+                <label class="field-label" for="f-minHeight">Height min (m)</label>
+                <input id="f-minHeight" name="minHeightMeters" type="number" min="0" step="0.1" placeholder="0" />
+              </div>
+              <div>
+                <label class="field-label" for="f-maxHeight">Height max (m)</label>
+                <input id="f-maxHeight" name="maxHeightMeters" type="number" min="0" step="0.1" placeholder="∞" />
+              </div>
+              <div>
+                <label class="field-label" for="f-minWeight">Weight min (kg)</label>
+                <input id="f-minWeight" name="minWeightKg" type="number" min="0" step="0.1" placeholder="0" />
+              </div>
+              <div>
+                <label class="field-label" for="f-maxWeight">Weight max (kg)</label>
+                <input id="f-maxWeight" name="maxWeightKg" type="number" min="0" step="0.1" placeholder="∞" />
+              </div>
+            </div>
+
+            <div class="filter-actions">
+              <button type="submit" id="search-btn">Search</button>
+              <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
+            </div>
+          </form>
+        </div>
+      </header>
+
+      <main class="site-main">
+        <p id="home-status" class="status" hidden role="alert"></p>
+        <p id="results-info" class="results-info"></p>
+        <div id="pokemon-grid" class="pokemon-grid"></div>
+        <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+      </main>
+
+    </div><!-- /#home-page -->
+
+
+    <!-- ══════════ DETAIL PAGE ══════════ -->
+    <div id="detail-page" hidden>
+      <div id="detail-section"></div>
+    </div>
+
+
+    <!-- ══════════ ADD POKEMON MODAL ══════════ -->
+    <div id="add-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modal-title">Add Pokémon</h2>
+          <button id="modal-close" type="button" class="modal-close-btn" aria-label="Close">✕</button>
+        </div>
+
+        <p id="modal-status" class="status modal-status" hidden role="alert"></p>
+
+        <form id="add-form" class="form-grid" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="add-name">Name *</label>
+              <input id="add-name" name="add-name" type="text" required placeholder="e.g. Flamora" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="add-categoryId">Category *</label>
+              <select id="add-categoryId" name="add-categoryId" required>
+                <option value="">Select a category</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="add-types">Types (comma-separated)</label>
+              <input id="add-types" name="add-types" type="text" placeholder="Fire, Flying" value="Normal" />
+            </div>
+            <div class="form-field">
+              <label for="add-baseXp">Base XP</label>
+              <input id="add-baseXp" name="add-baseXp" type="number" min="0" placeholder="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="add-height">Height (m)</label>
+              <input id="add-height" name="add-height" type="number" min="0" step="0.1" placeholder="0.0" value="0" />
+            </div>
+            <div class="form-field">
+              <label for="add-weight">Weight (kg)</label>
+              <input id="add-weight" name="add-weight" type="number" min="0" step="0.1" placeholder="0.0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="add-hp">HP</label>
+              <input id="add-hp" name="add-hp" type="number" min="0" placeholder="0" value="0" />
+            </div>
+            <div class="form-field">
+              <label for="add-attack">Attack</label>
+              <input id="add-attack" name="add-attack" type="number" min="0" placeholder="0" value="0" />
+            </div>
+            <div class="form-field">
+              <label for="add-defense">Defense</label>
+              <input id="add-defense" name="add-defense" type="number" min="0" placeholder="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="add-sprite">Sprite URL</label>
+            <input id="add-sprite" name="add-sprite" type="url" placeholder="https://example.com/sprite.png" />
+          </div>
+
+          <div class="form-field">
+            <label for="add-abilities">Abilities (comma-separated)</label>
+            <input id="add-abilities" name="add-abilities" type="text" placeholder="Blaze, Solar Power" value="None" />
+          </div>
+
+          <div class="form-field">
+            <label for="add-moves">Moves (comma-separated)</label>
+            <input id="add-moves" name="add-moves" type="text" placeholder="Tackle, Flamethrower" value="Tackle" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Create Pokémon</button>
+            <button type="button" id="modal-cancel" class="btn-ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div><!-- /#add-modal -->
+
+    <script>
+      // Wire cancel button (inline to avoid module ordering issues)
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        document.getElementById('add-modal').hidden = true;
+      });
+    </script>
+
+  </body>
+</html>

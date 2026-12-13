@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Category {
+  id          Int            @id @default(autoincrement())
+  name        String         @unique
+  description String?
+  pokemons    PokemonEntry[]
+  createdAt   DateTime       @default(now()) @map("created_at")
+
+  @@map("categories")
+}
+
+model PokemonEntry {
+  id             Int      @id @default(autoincrement())
+  dexId          Int?     @unique @map("dex_id")
+  name           String   @unique
+  baseExperience Int      @default(0) @map("base_experience")
+  heightMeters   Float    @default(0) @map("height_meters")
+  weightKg       Float    @default(0) @map("weight_kg")
+  spriteUrl      String?  @map("sprite_url")
+  hp             Int      @default(0)
+  attack         Int      @default(0)
+  defense        Int      @default(0)
+  typesText      String   @map("types_text")
+  abilitiesText  String   @map("abilities_text")
+  movesText      String   @map("moves_text")
+  isCustom       Boolean  @default(false) @map("is_custom")
+  categoryId     Int      @map("category_id")
+  category       Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("pokemon_entries")
+}

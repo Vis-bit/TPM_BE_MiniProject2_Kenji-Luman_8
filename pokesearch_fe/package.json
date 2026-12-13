@@ -1,0 +1,9 @@
+{
+  "name": "pokesearch-fe",
+  "version": "1.0.0",
+  "description": "PokeSearch frontend — pure HTML/CSS/JS",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -p 5173"
+  }
+}
