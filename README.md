@@ -47,13 +47,13 @@ CORS_ORIGIN="http://localhost:5173"
 Run database migrations:
 
 ```bash
-npx prisma migrate deploy
+npx prisma migrate dev
 ```
 
 Seed the database (optional):
 
 ```bash
-node prisma/seed.js
+npx prisma db seed
 ```
 
 Start the API:
@@ -157,19 +157,20 @@ TPM_BE_MiniProject2_Kenji Luman_8/
 │       ├── routes/             # Route definitions
 │       ├── utils/              # Prisma client, helpers
 │       └── validators/         # Zod schemas
-└── pokesearch_fe/
-    ├── index.html              # Single-page app shell
-    ├── css/style.css           # All styles
-    └── src/
-        ├── app.js              # Boot, routing, event wiring
-        ├── data/state.js       # Shared state
-        ├── ui/
-        │   ├── renderHome.js   # Home grid, pagination
-        │   ├── renderDetail.js # Pokémon detail view
-        │   └── renderModal.js  # Add Pokémon modal
-        └── utils/
-            ├── api.js          # Fetch wrappers
-            └── helpers.js      # Formatting helpers
+├── pokesearch_fe/
+│   ├── index.html              # Single-page app shell
+│   ├── css/style.css           # All styles
+│   └── src/
+│       ├── app.js              # Boot, routing, event wiring
+│       ├── data/state.js       # Shared state
+│       ├── ui/
+│       │   ├── renderHome.js   # Home grid, pagination
+│       │   ├── renderDetail.js # Pokémon detail view
+│       │   └── renderModal.js  # Add Pokémon modal
+│       └── utils/
+│           ├── api.js          # Fetch wrappers
+│           └── helpers.js      # Formatting helpers
+└──postman/pokesearch_api.postman_collection.json
 ```
 
 ---
