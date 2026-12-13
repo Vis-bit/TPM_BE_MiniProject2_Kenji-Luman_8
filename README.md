@@ -35,9 +35,9 @@ Create a `.env` file (or confirm the existing one):
 
 ```env
 PORT=3000
-DATABASE_URL="mysql://root:mysql@localhost:3306/pokesearch_mysql"
-DATABASE_USER="root"
-DATABASE_PASSWORD="mysql"
+DATABASE_URL="mysql://USER:PASSWORD@localhost:3306/pokesearch_mysql"
+DATABASE_USER="USER"
+DATABASE_PASSWORD="PASSWORD"
 DATABASE_NAME="pokesearch_mysql"
 DATABASE_HOST="localhost"
 DATABASE_PORT=3306
@@ -86,29 +86,29 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ### Pokémon
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/pokemon` | List all Pokémon (paginated) |
-| `GET` | `/api/pokemon/search` | Search with filters (see below) |
-| `GET` | `/api/pokemon/:name` | Get one Pokémon by name |
-| `POST` | `/api/pokemon` | Create a new Pokémon |
-| `PATCH` | `/api/pokemon/:name` | Update a Pokémon |
-| `DELETE` | `/api/pokemon/:name` | Delete a Pokémon |
+| Method   | Path                  | Description                     |
+| -------- | --------------------- | ------------------------------- |
+| `GET`    | `/api/pokemon`        | List all Pokémon (paginated)    |
+| `GET`    | `/api/pokemon/search` | Search with filters (see below) |
+| `GET`    | `/api/pokemon/:name`  | Get one Pokémon by name         |
+| `POST`   | `/api/pokemon`        | Create a new Pokémon            |
+| `PATCH`  | `/api/pokemon/:name`  | Update a Pokémon                |
+| `DELETE` | `/api/pokemon/:name`  | Delete a Pokémon                |
 
 **Search query params** (`GET /api/pokemon/search`):
 
-| Param | Type | Description |
-|-------|------|-------------|
-| `name` | string | Partial name match |
-| `category` | string | Partial category name match |
-| `categoryId` | number | Exact category ID |
-| `isCustom` | `true` / `false` | Filter by custom flag |
-| `minHeightMeters` | number | Minimum height |
-| `maxHeightMeters` | number | Maximum height |
-| `minWeightKg` | number | Minimum weight |
-| `maxWeightKg` | number | Maximum weight |
-| `page` | number | Page number (default 1) |
-| `pageSize` | number | Items per page (default 10, max 100) |
+| Param             | Type             | Description                          |
+| ----------------- | ---------------- | ------------------------------------ |
+| `name`            | string           | Partial name match                   |
+| `category`        | string           | Partial category name match          |
+| `categoryId`      | number           | Exact category ID                    |
+| `isCustom`        | `true` / `false` | Filter by custom flag                |
+| `minHeightMeters` | number           | Minimum height                       |
+| `maxHeightMeters` | number           | Maximum height                       |
+| `minWeightKg`     | number           | Minimum weight                       |
+| `maxWeightKg`     | number           | Maximum weight                       |
+| `page`            | number           | Page number (default 1)              |
+| `pageSize`        | number           | Items per page (default 10, max 100) |
 
 **POST /api/pokemon body**:
 
@@ -132,10 +132,10 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ### Categories
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/categories` | List all categories (paginated) |
-| `GET` | `/api/categories/:id` | Get one category with its Pokémon |
+| Method | Path                  | Description                       |
+| ------ | --------------------- | --------------------------------- |
+| `GET`  | `/api/categories`     | List all categories (paginated)   |
+| `GET`  | `/api/categories/:id` | Get one category with its Pokémon |
 
 ---
 
@@ -176,11 +176,11 @@ TPM_BE_MiniProject2_Kenji Luman_8/
 
 ## Tech stack
 
-| Part | Technology |
-|------|------------|
-| Backend runtime | Node.js + Express 5 |
-| ORM | Prisma 7 |
-| Database | MySQL |
-| Validation | Zod |
-| API docs | Swagger UI |
-| Frontend | HTML / CSS / JS (no framework) |
+| Part            | Technology                     |
+| --------------- | ------------------------------ |
+| Backend runtime | Node.js + Express 5            |
+| ORM             | Prisma 7                       |
+| Database        | MySQL                          |
+| Validation      | Zod                            |
+| API docs        | Swagger UI                     |
+| Frontend        | HTML / CSS / JS (no framework) |
