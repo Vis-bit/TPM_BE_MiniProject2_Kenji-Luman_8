@@ -633,6 +633,30 @@ textarea:focus {
   background: none;
 }
 
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.hero-nav .back-link {
+  margin-bottom: 0;
+}
+
+.btn-edit {
+  --btn-bg: var(--surface);
+  --btn-border: var(--border);
+  --btn-color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+}
+
+.btn-edit:not(:disabled):hover {
+  background-color: var(--surface-subtle);
+}
+
 .hero-content {
   display: flex;
   align-items: center;

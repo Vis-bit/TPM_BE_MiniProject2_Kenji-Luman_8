@@ -250,7 +250,7 @@ export async function updatePokemonByName(req, res, next) {
     }
     if (err?.code === "P2025") {
       return res.status(404).json({
-        error: `No Pokémon found with name "${name}".`,
+        error: `No Pokémon found with name "${req.params.name}".`,
       });
     }
     return next(err);
@@ -272,7 +272,7 @@ export async function deletePokemonByName(req, res, next) {
   } catch (err) {
     if (err?.code === "P2025") {
       return res.status(404).json({
-        error: `No Pokémon found with name "${name}".`,
+        error: `No Pokémon found with name "${req.params.name}".`,
       });
     }
     return next(err);

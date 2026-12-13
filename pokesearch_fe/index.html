@@ -178,10 +178,96 @@
       </div>
     </div><!-- /#add-modal -->
 
+    <!-- ══════════ EDIT POKEMON MODAL ══════════ -->
+    <div id="edit-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="edit-modal-title">Edit Pokémon</h2>
+          <button id="edit-modal-close" type="button" class="modal-close-btn" aria-label="Close">✕</button>
+        </div>
+
+        <p id="edit-modal-status" class="status modal-status" hidden role="alert"></p>
+
+        <form id="edit-form" class="form-grid" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-name">Name</label>
+              <input id="edit-name" name="edit-name" type="text" placeholder="e.g. Flamora" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="edit-categoryId">Category</label>
+              <select id="edit-categoryId" name="edit-categoryId">
+                <option value="">Unchanged</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-types">Types (comma-separated)</label>
+              <input id="edit-types" name="edit-types" type="text" placeholder="Fire, Flying" />
+            </div>
+            <div class="form-field">
+              <label for="edit-baseXp">Base XP</label>
+              <input id="edit-baseXp" name="edit-baseXp" type="number" min="0" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-height">Height (m)</label>
+              <input id="edit-height" name="edit-height" type="number" min="0" step="0.1" placeholder="0.0" />
+            </div>
+            <div class="form-field">
+              <label for="edit-weight">Weight (kg)</label>
+              <input id="edit-weight" name="edit-weight" type="number" min="0" step="0.1" placeholder="0.0" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-hp">HP</label>
+              <input id="edit-hp" name="edit-hp" type="number" min="0" placeholder="0" />
+            </div>
+            <div class="form-field">
+              <label for="edit-attack">Attack</label>
+              <input id="edit-attack" name="edit-attack" type="number" min="0" placeholder="0" />
+            </div>
+            <div class="form-field">
+              <label for="edit-defense">Defense</label>
+              <input id="edit-defense" name="edit-defense" type="number" min="0" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-sprite">Sprite URL</label>
+            <input id="edit-sprite" name="edit-sprite" type="url" placeholder="https://example.com/sprite.png" />
+          </div>
+
+          <div class="form-field">
+            <label for="edit-abilities">Abilities (comma-separated)</label>
+            <input id="edit-abilities" name="edit-abilities" type="text" placeholder="Blaze, Solar Power" />
+          </div>
+
+          <div class="form-field">
+            <label for="edit-moves">Moves (comma-separated)</label>
+            <input id="edit-moves" name="edit-moves" type="text" placeholder="Tackle, Flamethrower" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Save changes</button>
+            <button type="button" id="edit-modal-cancel" class="btn-ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div><!-- /#edit-modal -->
+
     <script>
-      // Wire cancel button (inline to avoid module ordering issues)
       document.getElementById('modal-cancel').addEventListener('click', () => {
         document.getElementById('add-modal').hidden = true;
+      });
+      document.getElementById('edit-modal-cancel').addEventListener('click', () => {
+        document.getElementById('edit-modal').hidden = true;
       });
     </script>
 

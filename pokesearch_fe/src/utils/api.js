@@ -37,6 +37,17 @@ export async function createPokemon(data) {
   return body;
 }
 
+export async function updatePokemon(name, data) {
+  const res = await fetch(`${BASE}/pokemon/${encodeURIComponent(name)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || `Update failed (${res.status})`);
+  return body;
+}
+
 export async function fetchCategories() {
   const url = new URL(`${BASE}/categories`);
   url.searchParams.set("pageSize", 100);

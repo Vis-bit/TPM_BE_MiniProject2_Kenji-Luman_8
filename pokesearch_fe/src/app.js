@@ -4,6 +4,7 @@ import {
   searchPokemon,
   fetchPokemonByName,
   createPokemon,
+  updatePokemon,
   fetchCategories,
 } from "./utils/api.js";
 import { renderHome } from "./ui/renderHome.js";
@@ -42,6 +43,13 @@ const modalClose    = document.getElementById("modal-close");
 const addForm       = document.getElementById("add-form");
 const modalStatus   = document.getElementById("modal-status");
 const addCategoryId = document.getElementById("add-categoryId");
+
+// Edit pokemon modal
+const editModalOverlay  = document.getElementById("edit-modal");
+const editModalClose    = document.getElementById("edit-modal-close");
+const editForm          = document.getElementById("edit-form");
+const editModalStatus   = document.getElementById("edit-modal-status");
+const editCategoryId    = document.getElementById("edit-categoryId");
 
 // Detail section
 const detailSection = document.getElementById("detail-section");
@@ -167,6 +175,14 @@ function attachDetailBackButtons() {
         showHome();
       });
     });
+
+  // Wire edit button on detail page
+  const editBtn = detailSection.querySelector("#detail-edit-btn");
+  if (editBtn) {
+    editBtn.addEventListener("click", () => {
+      openEditModal(state.detailPokemon);
+    });
+  }
 }
 
 // ── Add pokemon modal ─────────────────────────────────────────────────────────
@@ -226,6 +242,110 @@ addForm?.addEventListener("submit", async (e) => {
   }
 });
 
+// ── Edit pokemon modal ────────────────────────────────────────────────────────
+function openEditModal(pokemon) {
+  if (!pokemon) return;
+
+  // Pre-fill all fields with current values
+  editForm["edit-name"].value        = pokemon.name ?? "";
+  editForm["edit-categoryId"].value  = pokemon.categoryId ?? "";
+  editForm["edit-types"].value       = pokemon.typesText ?? "";
+  editForm["edit-baseXp"].value      = pokemon.baseExperience ?? 0;
+  editForm["edit-height"].value      = pokemon.heightMeters ?? 0;
+  editForm["edit-weight"].value      = pokemon.weightKg ?? 0;
+  editForm["edit-hp"].value          = pokemon.hp ?? 0;
+  editForm["edit-attack"].value      = pokemon.attack ?? 0;
+  editForm["edit-defense"].value     = pokemon.defense ?? 0;
+  editForm["edit-sprite"].value      = pokemon.spriteUrl ?? "";
+  editForm["edit-abilities"].value   = pokemon.abilitiesText ?? "";
+  editForm["edit-moves"].value       = pokemon.movesText ?? "";
+
+  editModalStatus.hidden = true;
+  editModalStatus.textContent = "";
+  editModalOverlay.hidden = false;
+
+  // Store the original name so we know which pokemon to PATCH
+  editForm.dataset.originalName = pokemon.name;
+}
+
+editModalClose?.addEventListener("click", () => { editModalOverlay.hidden = true; });
+
+editModalOverlay?.addEventListener("click", (e) => {
+  if (e.target === editModalOverlay) editModalOverlay.hidden = true;
+});
+
+editForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  editModalStatus.hidden = true;
+  editModalStatus.textContent = "";
+
+  const submitBtn = editForm.querySelector("[type=submit]");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Saving…";
+
+  try {
+    const originalName = editForm.dataset.originalName;
+
+    // Build patch — only include fields that are non-empty
+    const patch = {};
+    const name = editForm["edit-name"].value.trim();
+    if (name) patch.name = name;
+
+    const catId = editForm["edit-categoryId"].value;
+    if (catId) patch.categoryId = Number(catId);
+
+    const types = editForm["edit-types"].value.trim();
+    if (types) patch.typesText = types;
+
+    const baseXp = editForm["edit-baseXp"].value;
+    if (baseXp !== "") patch.baseExperience = Number(baseXp);
+
+    const height = editForm["edit-height"].value;
+    if (height !== "") patch.heightMeters = Number(height);
+
+    const weight = editForm["edit-weight"].value;
+    if (weight !== "") patch.weightKg = Number(weight);
+
+    const hp = editForm["edit-hp"].value;
+    if (hp !== "") patch.hp = Number(hp);
+
+    const attack = editForm["edit-attack"].value;
+    if (attack !== "") patch.attack = Number(attack);
+
+    const defense = editForm["edit-defense"].value;
+    if (defense !== "") patch.defense = Number(defense);
+
+    const sprite = editForm["edit-sprite"].value.trim();
+    if (sprite !== "") patch.spriteUrl = sprite;
+
+    const abilities = editForm["edit-abilities"].value.trim();
+    if (abilities) patch.abilitiesText = abilities;
+
+    const moves = editForm["edit-moves"].value.trim();
+    if (moves) patch.movesText = moves;
+
+    const result = await updatePokemon(originalName, patch);
+    editModalOverlay.hidden = true;
+
+    // Refresh the detail view with updated data
+    setState({ detailPokemon: result.data });
+    renderDetail(detailSection);
+    attachDetailBackButtons();
+
+    setState({ successMsg: `"${result.data.name}" was updated successfully.` });
+    // Also refresh home grid in background so it's fresh when user goes back
+    loadPokemon(state.filters, state.currentPage || 1);
+  } catch (err) {
+    editModalStatus.hidden = false;
+    editModalStatus.className = "status error modal-status";
+    editModalStatus.textContent = err.message;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Save changes";
+  }
+});
+
 // ── Boot ──────────────────────────────────────────────────────────────────────
 async function boot() {
   // Load categories for selects
@@ -233,7 +353,7 @@ async function boot() {
     const res = await fetchCategories();
     setState({ categories: res.data || [] });
     populateCategorySelects(
-      [fCategoryId, addCategoryId].filter(Boolean),
+      [fCategoryId, addCategoryId, editCategoryId].filter(Boolean),
       state.categories,
     );
   } catch (_) {

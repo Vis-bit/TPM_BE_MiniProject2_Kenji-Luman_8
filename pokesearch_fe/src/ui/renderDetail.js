@@ -137,6 +137,16 @@ export function renderDetail(detailSection) {
   backBtn.textContent = "← Back";
   backBtn.id = "detail-back-btn";
 
+  const editBtn = document.createElement("button");
+  editBtn.className = "btn-edit";
+  editBtn.textContent = "✎ Edit";
+  editBtn.id = "detail-edit-btn";
+  editBtn.dataset.pokemonName = p.name;
+
+  const heroNav = document.createElement("div");
+  heroNav.className = "hero-nav";
+  heroNav.append(backBtn, editBtn);
+
   const heroContent = document.createElement("div");
   heroContent.className = "hero-content";
 
@@ -191,7 +201,7 @@ export function renderDetail(detailSection) {
   }
 
   heroContent.append(heroText, spriteEl);
-  heroInner.append(backBtn, heroContent);
+  heroInner.append(heroNav, heroContent);
   heroBand.appendChild(heroInner);
 
   // ── Body ─────────────────────────────────────────────────────────────────
